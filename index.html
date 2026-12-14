@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ tính tải SCC8000A</title>
+<meta name="claude:search" content="Công cụ tính tải cho cẩu bánh xích SANY SCC8000A 800 tấn. Người dùng chọn cấu hình, chiều dài cần, superlift và bán kính để tra sức nâng từ load chart, cộng tổng tải treo. Giao diện trắng, chữ đậm, ô kết quả nền vàng; tương tự bảng tra tải hay crane load calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6670,#9aa6b2);--line:light-dark(#dde2e7,#2a323a);--soft:light-dark(#f3f5f7,#182028);--y:#ffd84a;--yi:#101418;--bad:light-dark(#c0261c,#ff7a6e);--ok:light-dark(#1e7a3c,#6fd58f);--acc:light-dark(#1f4fd1,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:22px;font-weight:800;margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.note{font-size:13px;color:var(--mut)}.bad{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;padding-top:20px}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:800;flex:1 1 320px}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;width:100%}
+nav a{flex:none;padding:12px 16px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+#load{padding:10px 0;color:var(--mut);font-size:14px}
+</style>
+<header><div class="wrap">
+<div style="flex:1 1 420px"><h1>Công cụ tính tải SCC8000A</h1>
+<p>Cẩu bánh xích SANY 800 t. Dữ liệu tra từ load chart bản đầy đủ (2.464 trang, 2.290 bảng tải).</p>
+<div id="printMeta" class="print-only"></div></div>
+<nav id="tabs">
+<a href="#tra-tai">1. Tra tải</a><a href="#tong-tai">2. Tổng tải treo</a>
+</nav></div></header>
+<div class="wrap" id="load">Đang tải dữ liệu load chart…</div>
+
+<style>
+#dg img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+section{padding:24px 0 48px}section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.res{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slab{background:var(--y);color:var(--yi);padding:20px 22px}
+.slab .big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1}
+.slab .cap{font-size:15px;font-weight:700}
+.kv{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:6px 16px;padding:16px 22px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;text-align:end}
+.warn{margin:0 22px 16px;padding:10px 12px;border-left:4px solid var(--bad);background:var(--soft);font-size:14px}
+.warn:empty{display:none}
+.chk{border-top:1px solid var(--line);padding:16px 22px}
+.verdict{font-size:24px;font-weight:800;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+tr.hit td{background:var(--y);color:var(--yi);font-weight:800}
+</style>
+<section id="p-tra-tai" hidden><div class="wrap grid">
+<div class="no-print">
+<h2>Thông số cẩu</h2>
+<label for="cfg">Cấu hình</label><select id="cfg"></select>
+<div id="fields" class="f2"></div>
+<div id="colbox"></div>
+<label for="R">Bán kính làm việc R (m)</label><input id="R" type="number" step="0.1" inputmode="decimal" value="25">
+<label for="mode">Cách tra</label>
+<select id="mode"><option value="up">Làm tròn LÊN mốc bán kính kế tiếp (an toàn, mặc định)</option><option value="ip">Nội suy tuyến tính theo bán kính</option></select>
+<p class="note">Thông số cần, jib, góc, superlift radius phải trùng đúng bảng. Superlift counterweight nằm giữa 2 mức thì dùng mức thấp hơn. Chỉ nội suy theo bán kính.</p>
+</div>
+<div>
+<div class="print-box print-only">
+<h2>Thông số đã chọn</h2>
+<dl class="kv" id="printParams"></dl>
+</div>
+<div class="res">
+<div class="slab"><div class="cap" id="capLab">Sức nâng định mức (load chart)</div><div class="big" id="cap">–</div><div class="cap" id="capSub"></div></div>
+<dl class="kv" id="info"></dl>
+<div class="warn" id="warn"></div>
+<div class="chk">
+<h3 class="print-only" style="margin:0 0 8px;font-size:15px">Kiểm tra tải</h3>
+<div id="printChkMeta" class="print-only note" style="margin-bottom:4px"></div>
+<div class="f2 no-print">
+<div><label for="tot">Tổng tải treo (t)</label><input id="tot" type="number" step="0.01" inputmode="decimal"></div>
+<div><label for="sf">Hệ số an toàn SF</label><input id="sf" type="number" step="0.01" value="1.1"></div>
+<div><label for="lim">Giới hạn % SWL</label><input id="lim" type="number" step="1" value="100"></div>
+<div><label>&nbsp;</label><p class="note" style="margin:0">Tổng tải lấy tự động từ mục 2 nếu để trống.</p></div>
+</div>
+<dl class="kv" style="padding:12px 0 0" id="chk"></dl>
+<div class="verdict" id="ver"></div>
+</div>
+</div>
+<button id="btnPrint" type="button" class="btn-print no-print">In phiếu tính</button>
+<div id="dgBox" class="no-print"><h3 style="margin:28px 0 8px;font-size:18px">Sơ đồ tầm với – <span id="dgName"></span></h3>
+<figure id="dg" style="margin:0"></figure>
+<p class="note">Hình cắt từ load chart SANY (trang đầu chương của cấu hình). Bấm vào hình để xem cỡ lớn.</p></div>
+<h3 class="no-print" style="margin:28px 0 8px;font-size:18px">Cột đang tra trong bảng</h3>
+<div class="scroll no-print" style="max-height:420px;overflow-y:auto"><table id="colTab"></table></div>
+</div>
+</div></section>
+
+
+
+<section id="p-tong-tai" hidden><div class="wrap grid">
+<div>
+<h2>Tổng tải treo</h2><p class="note">Số mẫu sẵn trong ô chỉ để minh hoạ, hãy thay bằng số của bạn.</p>
+<label for="w_obj">Khối lượng cấu kiện (t)</label><input id="w_obj" type="number" step="0.01" value="50">
+<label for="hook">Móc</label><select id="hook"></select>
+<div id="hookCus" hidden><label for="w_hook">Khối lượng móc (t)</label><input id="w_hook" type="number" step="0.01" value="0"></div>
+<label for="w_rig">Dụng cụ treo: ma ní, cáp/dây treo, khung treo (t)</label><input id="w_rig" type="number" step="0.01" value="3">
+<div class="f2">
+<div><label for="r_n">Số sợi cáp móc</label><input id="r_n" type="number" step="1" value="8"></div>
+<div><label for="r_m">Khối lượng cáp (kg/m)</label><input id="r_m" type="number" step="0.01" value="3.69"></div>
+</div>
+<label for="r_L">Chiều dài cáp từ đầu cần đến móc, mỗi sợi (m)</label><input id="r_L" type="number" step="1" value="60">
+<label for="w_oth">Khác (t)</label><input id="w_oth" type="number" step="0.01" value="0">
+<p class="note">Theo load chart SANY (trang 1–2): tải thực tế = sức nâng định mức trừ khối lượng móc, dụng cụ treo và cáp từ đầu cần đến móc; cáp tính 3,69 kg/m.<br>Khối lượng móc lấy theo catalogue SCC8000A.</p>
+</div>
+<div><div class="res"><div class="slab"><div class="cap">Tổng tải treo</div><div class="big" id="totOut">–</div></div>
+<div class="scroll"><table id="totTab" style="margin:8px 0"></table></div></div></div>
+</div></section>
+
+<footer class="wrap note" style="padding:24px 16px 40px;border-top:1px solid var(--line)">Số liệu đọc tự động từ load chart SCC8000A bản đầy đủ và đã đối chiếu số ô (385.677 ô). Trước khi lập phương án nâng chính thức, luôn kiểm tra lại số tra với trang PDF ghi trong kết quả. Số trang in = trang PDF − 3.</footer>
+
+<style>
+.print-only{display:none}
+.btn-print{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;margin-top:16px}
+.btn-print:hover{opacity:.88}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root{color-scheme:light;--bg:#ffffff;--ink:#101418;--mut:#5b6670;--line:#dde2e7;--soft:#f3f5f7}
+  body{background:#fff;color:#101418;font-size:13px;line-height:1.45}
+  header{border-bottom:2px solid #101418;padding-bottom:10px;margin-bottom:14px}
+  header .wrap{padding-top:0}
+  header h1{font-size:24px}
+  header p,nav#tabs,footer,#load,.no-print{display:none!important}
+  .print-only{display:block!important}
+  #printMeta{margin-top:4px;font-size:13px;color:var(--mut);font-weight:600}
+  section{padding:0}
+  #p-tra-tai .grid{display:block}
+  .res,.print-box{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;break-inside:avoid}
+  .print-box h2{font-size:15px;font-weight:800;padding:10px 16px;margin:0;border-bottom:1px solid var(--line);background:var(--soft);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slab{background:var(--y)!important;color:var(--yi)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 16px}
+  .slab .big{font-size:36px}
+  .kv{padding:10px 16px;gap:4px 12px}
+  .warn{margin:0 16px 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .chk{padding:12px 16px}
+  .chk .kv{padding:4px 0 0!important}
+  .verdict{font-size:20px}
+}
+</style>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
