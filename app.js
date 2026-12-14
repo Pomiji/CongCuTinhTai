@@ -140,7 +140,6 @@ function calc1() {
   if (r.msg) { capTxt = '–'; sub = r.msg; warn.push(r.msg); }
   const t = r.t;
   if (t) {
-    info.push(['Trang PDF', t.p.join(', ') + ' (trang in ' + t.p.map(p => p - 3).join(', ') + ')']);
     const P = FIELDS.filter(([k]) => t[k] !== '').map(([k, l]) => l.replace(/ \(.*/, '') + ' ' + t[k]);
     if (P.length) info.push(['Thông số bảng', P.join(' · ')]);
   }
@@ -155,8 +154,8 @@ function calc1() {
       sub = mode === 'ip' ? (o.same ? 'Trùng mốc R = ' + o.R2 + ' m' : 'Nội suy giữa R ' + o.R1 + ' m (' + o.Q1 + ' t) và R ' + o.R2 + ' m (' + o.Q2 + ' t)')
         : 'Tra ở R = ' + o.R2 + ' m' + (o.R2 !== R ? ' (làm tròn lên từ ' + R + ' m)' : '');
       info.push(['Làm tròn lên', f(o.up) + ' t'], ['Nội suy', f(o.ip) + ' t' + (o.ip > o.up ? ' (cao hơn ' + f((o.ip / o.up - 1) * 100, 1) + '%)' : '')]);
-      if (o.star2 || (mode === 'ip' && o.star1)) warn.push('Ô có dấu * trong load chart: xem ghi chú điều kiện ở trang PDF ' + t.p.join(', ') + ' trước khi dùng.');
-      if (o.jump) warn.push('Giá trị tại R ' + o.R2 + ' m cao hơn mốc trước trên 10% – có thể là vùng giới hạn bền hoặc lỗi in, hãy đối chiếu trang PDF.');
+      if (o.star2 || (mode === 'ip' && o.star1)) warn.push('Ô có dấu * trong load chart: xem ghi chú điều kiện trong load chart trước khi dùng.');
+      if (o.jump) warn.push('Giá trị tại R ' + o.R2 + ' m cao hơn mốc trước trên 10% – có thể là vùng giới hạn bền hoặc lỗi in, hãy đối chiếu load chart.');
       if (mode === 'ip') warn.push('Nội suy: load chart SANY không ghi rõ cho phép nội suy; đường sức nâng cong nên nội suy có thể cao hơn thực tế. Khi % tải sát giới hạn, dùng giá trị làm tròn lên.');
     }
     // column table
