@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Công cụ tính tải SCC8000A</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd84a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tính tải 8000A">
 <meta name="claude:search" content="Công cụ tính tải cho cẩu bánh xích SANY SCC8000A 800 tấn. Người dùng chọn cấu hình, chiều dài cần, superlift và bán kính để tra sức nâng từ load chart, cộng tổng tải treo. Giao diện trắng, chữ đậm, ô kết quả nền vàng; tương tự bảng tra tải hay crane load calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -157,5 +162,6 @@ tr.hit td{background:var(--y);color:var(--yi);font-weight:800}
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }</script>
 </body>
 </html>

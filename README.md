@@ -24,3 +24,8 @@ Mỗi phần tử là 1 bảng tải:
 
 ## Gợi ý việc làm tiếp trong Antigravity
 - Nút "In phiếu tính" đã có ở mục 1.
+
+## Online và offline
+- Link: https://pomiji.github.io/CongCuTinhTai/ (GitHub Pages, tự cập nhật 1–2 phút sau mỗi lần push).
+- `sw.js` + `manifest.json`: dùng được khi mất mạng sau lần mở đầu có mạng; trên điện thoại chọn "Thêm vào Màn hình chính".
+- Quy tắc cho AI (tự commit + push sau mỗi lần sửa): xem `AGENTS.md`.
